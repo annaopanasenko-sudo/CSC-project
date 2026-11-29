@@ -12,7 +12,8 @@
 #   2. from acceleration:  integrate to get velocity, integrate again
 #                          to get height
 #
-# To run: save this file in the same folder as the CSV files and press F5.
+# To run: run this file from the project folder. It reads the cleaned
+# files in data_clean (made by scipy_clean.py) and saves the graphs as PNGs.
 # =====================================================================
 
 import numpy as np
@@ -24,6 +25,7 @@ from scipy.stats import linregress
 RHO = 1.20           # density of air (kg/m^3)
 G = 9.81             # gravity (m/s^2)
 FLOOR_HEIGHT = 3.2   # height of one floor (m)
+DATA_FOLDER = "data_clean"   # folder with the cleaned files
 
 # graph style: ticks pointing inwards, grid on
 plt.rcParams["xtick.direction"] = "in"
@@ -52,16 +54,16 @@ def load_ride(filename, start_floor, end_floor, label):
     """Read one ride and work out its height in both ways.
     Returns a dictionary with everything we need for the graphs."""
 
-    # Columns in the file: time, ax, ay, az, pressure, pressure change
-    data = np.loadtxt(filename, delimiter=",", skiprows=1)
+    # Columns in the cleaned file: time, filtered az, pressure, pressure flag
+    data = np.loadtxt(DATA_FOLDER + "/" + filename, delimiter=",", skiprows=1)
 
     # Cut off the first second (the first pressure reading is often
     # out of date) and the last 0.2 s (someone picking up the phone)
     data = data[100:-20]
 
     t = data[:, 0]      # time (s)
-    az = data[:, 3]     # vertical acceleration (m/s^2)
-    p = data[:, 4]      # pressure (Pa)
+    az = data[:, 1]     # vertical acceleration, filtered (m/s^2)
+    p = data[:, 2]      # pressure (Pa)
 
     # The lift doesn't move for the first 2 s (200 samples), so we use
     # that part as our "starting" values.
@@ -260,4 +262,3 @@ graph6_air_density(rides)
 print_results(rides)
 
 plt.show()
-
