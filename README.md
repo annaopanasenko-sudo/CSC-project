@@ -11,6 +11,9 @@ We use rho = 1.20 kg/m^3 and g = 9.81 m/s^2. We recorded 8 rides: 0 to 6 (3 time
 
 We also tried a blood pressure monitor as a second pressure sensor, but it showed almost no change
 
+### Access to Trello board: 
+https://trello.com/invite/b/6aef3694e1ec0c8c5f646f49/ATTI3e2c079b2482c04bf40a36dda09217e751BDBCF3/my-trello-board
+
 ## How to run
 
 ```
