@@ -27,6 +27,7 @@ python main.py
 - `Graphs.py` reads `data_clean`, works out the heights and makes the graphs
 - `data_first_run/` the raw recordings (8 trial files, plus summary files the code doesn't use)
 - `data_clean/` the cleaned recordings
+- `graph../` PNG files of the graphs
 
 ## What the scipy does
 
